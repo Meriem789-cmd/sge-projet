@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Liste des Bulletins</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td{
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th{
+            background-color: #007bff;
+            color: white;
+        }
+
+        .admis{
+            background-color: #d4edda;
+        }
+
+        .ajourne{
+            background-color: #f8d7da;
+        }
+
+        a{
+            text-decoration: none;
+            background-color: green;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div th:replace="fragments/header :: header"></div>
+<h1>Liste des Bulletins</h1>
+
+<table>
+
+    <thead>
+
+    <tr>
+
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Groupe</th>
+        <th>Filière</th>
+        <th>Moyenne</th>
+        <th>Mention</th>
+        <th>Statut</th>
+        <th>Détails</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr th:each="b : ${bulletins}"
+        th:class="${b.admis} ? 'admis' : 'ajourne'">
+
+        <td th:text="${b.etudiant.nom}"></td>
+
+        <td th:text="${b.etudiant.prenom}"></td>
+
+        <td th:text="${b.etudiant.groupe}"></td>
+
+        <td th:text="${b.etudiant.filiere}"></td>
+
+        <td th:text="${b.moyenneGenerale}"></td>
+
+        <td th:text="${b.mention}"></td>
+
+        <td th:text="${b.admis} ? 'Admis' : 'Ajourné'"></td>
+
+        <td>
+
+            <a th:href="@{/bulletins/{id}(id=${b.etudiant.id})}">
+                Voir bulletin
+            </a>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+
+</html>

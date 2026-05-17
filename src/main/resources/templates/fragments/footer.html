@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<div th:fragment="footer">
+
+    <footer class="bg-light text-center p-3 mt-4">
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="btn btn-danger">
+                Déconnexion
+            </button>
+
+        </form>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

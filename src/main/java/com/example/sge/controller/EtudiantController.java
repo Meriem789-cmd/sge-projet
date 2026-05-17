@@ -3,11 +3,10 @@ package com.example.sge.controller;
 import com.example.sge.model.Etudiant;
 import com.example.sge.service.EtudiantService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import org.springframework.data.domain.Page;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/etudiants")
@@ -16,63 +15,36 @@ public class EtudiantController {
     @Autowired
     private EtudiantService etudiantService;
 
+    // Ajouter étudiant
     @PostMapping
-    public ResponseEntity<Etudiant> ajouter(
-            @RequestBody Etudiant e) {
-        return ResponseEntity.status(201)
-                .body(etudiantService.ajouter(e));
+    public Etudiant ajouterEtudiant(@RequestBody Etudiant etudiant) {
+        return etudiantService.ajouterEtudiant(etudiant);
     }
 
+    // Afficher tous les étudiants
     @GetMapping
-    public ResponseEntity<List<Etudiant>> listerTous() {
-        return ResponseEntity.ok(etudiantService.listerTous());
+    public List<Etudiant> getAllEtudiants() {
+        return etudiantService.getAllEtudiants();
     }
 
+    // Afficher étudiant par id
     @GetMapping("/{id}")
-    public ResponseEntity<Etudiant> trouverParId(
-            @PathVariable Long id) {
-        return etudiantService.trouverParId(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public Optional<Etudiant> getEtudiantById(@PathVariable Long id) {
+        return etudiantService.getEtudiantById(id);
     }
 
+    // Modifier étudiant
     @PutMapping("/{id}")
-    public ResponseEntity<Etudiant> modifier(
+    public Etudiant modifierEtudiant(
             @PathVariable Long id,
-            @RequestBody Etudiant e) {
-        return ResponseEntity.ok(etudiantService.modifier(id, e));
+            @RequestBody Etudiant etudiant) {
+
+        return etudiantService.modifierEtudiant(id, etudiant);
     }
 
+    // Supprimer étudiant
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> supprimer(
-            @PathVariable Long id) {
-        etudiantService.supprimer(id);
-        return ResponseEntity.noContent().build();
+    public void supprimerEtudiant(@PathVariable Long id) {
+        etudiantService.supprimerEtudiant(id);
     }
-@GetMapping("/recherche")
-    public ResponseEntity<List<Etudiant>> rechercher(
-            @RequestParam String nom){
-        return ResponseEntity.ok(etudiantService.rechercherParNom(nom));
-}
-
-    @GetMapping("/groupe")
-    public ResponseEntity<List<Etudiant>> groupe(
-            @RequestParam String g){
-        return ResponseEntity.ok(etudiantService.trouverParGroupe(g));
-    }
-
-
-    @GetMapping("/admis")
-    public ResponseEntity<List<Etudiant>> admis(
-            @RequestParam double seuil){
-        return ResponseEntity.ok(etudiantService.trouverAdmis(seuil));
-    }
-
-    @GetMapping("/meilleurs")
-    public ResponseEntity<List<Etudiant>> meilleurs(
-            @RequestParam double seuil){
-        return ResponseEntity.ok(etudiantService.trouverMeilleur(seuil));
-    }
-
-
 }

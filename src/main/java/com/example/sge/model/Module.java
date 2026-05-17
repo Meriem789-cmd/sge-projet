@@ -1,6 +1,5 @@
 package com.example.sge.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -10,37 +9,54 @@ public class Module {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long   id;
+    private Long id;
+    private Integer coefficient;
     private String nom;
+
     private String code;
-    private Integer    coefficient;
 
-    @ManyToOne
-    @JoinColumn(name = "filiere_id")
-    private Filiere filiere;
-
-    @JsonIgnore
-    @OneToMany(mappedBy = "module",
-            cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "module")
     private List<Etudiant> etudiants;
 
-    public Module() {}
+    public Module() {
+    }
 
-    public Long getId()                  { return id; }
-    public void setId(Long id)           { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getNom()               { return nom; }
-    public void setNom(String nom)       { this.nom = nom; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getCode()              { return code; }
-    public void setCode(String code)     { this.code = code; }
+    public String getNom() {
+        return nom;
+    }
 
-    public Integer getCoefficient()          { return coefficient; }
-    public void setCoefficient(int c)    { this.coefficient = c; }
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
 
-    public Filiere getFiliere()          { return filiere; }
-    public void setFiliere(Filiere f)    { this.filiere = f; }
+    public String getCode() {
+        return code;
+    }
 
-    public List<Etudiant> getEtudiants() { return etudiants; }
-    public void setEtudiants(List<Etudiant> e) { this.etudiants = e; }
+    public void setCode(String code) {
+        this.code = code;
+    }
+    public Integer getCoefficient() {
+        return coefficient;
+    }
+
+    public void setCoefficient(Integer coefficient) {
+        this.coefficient = coefficient;
+    }
+
+    public List<Etudiant> getEtudiants() {
+        return etudiants;
+    }
+
+    public void setEtudiants(List<Etudiant> etudiants) {
+        this.etudiants = etudiants;
+    }
 }
