@@ -1,0 +1,136 @@
+<html>
+<head>
+<title>liste.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bababa;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+liste.html</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;!DOCTYPE </span><span class="s2">html</span><span class="s0">&gt;</span>
+<span class="s0">&lt;html </span><span class="s2">xmlns:th</span><span class="s3">=&quot;http://www.thymeleaf.org&quot;</span><span class="s0">&gt;</span>
+
+<span class="s0">&lt;head&gt;</span>
+
+    <span class="s0">&lt;meta </span><span class="s2">charset</span><span class="s3">=&quot;UTF-8&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;title&gt;</span><span class="s1">Liste des Bulletins</span><span class="s0">&lt;/title&gt;</span>
+
+    <span class="s0">&lt;style&gt;</span>
+
+        <span class="s1">body{</span>
+            <span class="s1">font-family: Arial;</span>
+            <span class="s1">margin: 20px;</span>
+            <span class="s1">background-color: #f4f4f4;</span>
+        <span class="s1">}</span>
+
+        <span class="s1">h1{</span>
+            <span class="s1">text-align: center;</span>
+        <span class="s1">}</span>
+
+        <span class="s1">table{</span>
+            <span class="s1">width: 100%;</span>
+            <span class="s1">border-collapse: collapse;</span>
+            <span class="s1">background-color: white;</span>
+        <span class="s1">}</span>
+
+        <span class="s1">th, td{</span>
+            <span class="s1">border: 1px solid #ccc;</span>
+            <span class="s1">padding: 10px;</span>
+            <span class="s1">text-align: center;</span>
+        <span class="s1">}</span>
+
+        <span class="s1">th{</span>
+            <span class="s1">background-color: #007bff;</span>
+            <span class="s1">color: white;</span>
+        <span class="s1">}</span>
+
+        <span class="s1">.admis{</span>
+            <span class="s1">background-color: #d4edda;</span>
+        <span class="s1">}</span>
+
+        <span class="s1">.ajourne{</span>
+            <span class="s1">background-color: #f8d7da;</span>
+        <span class="s1">}</span>
+
+        <span class="s1">a{</span>
+            <span class="s1">text-decoration: none;</span>
+            <span class="s1">background-color: green;</span>
+            <span class="s1">color: white;</span>
+            <span class="s1">padding: 5px 10px;</span>
+            <span class="s1">border-radius: 5px;</span>
+        <span class="s1">}</span>
+
+    <span class="s0">&lt;/style&gt;</span>
+
+<span class="s0">&lt;/head&gt;</span>
+
+<span class="s0">&lt;body&gt;</span>
+
+<span class="s0">&lt;h1&gt;</span><span class="s1">Liste des Bulletins</span><span class="s0">&lt;/h1&gt;</span>
+
+<span class="s0">&lt;table&gt;</span>
+
+    <span class="s0">&lt;thead&gt;</span>
+
+    <span class="s0">&lt;tr&gt;</span>
+
+        <span class="s0">&lt;th&gt;</span><span class="s1">Nom</span><span class="s0">&lt;/th&gt;</span>
+        <span class="s0">&lt;th&gt;</span><span class="s1">Prénom</span><span class="s0">&lt;/th&gt;</span>
+        <span class="s0">&lt;th&gt;</span><span class="s1">Groupe</span><span class="s0">&lt;/th&gt;</span>
+        <span class="s0">&lt;th&gt;</span><span class="s1">Filière</span><span class="s0">&lt;/th&gt;</span>
+        <span class="s0">&lt;th&gt;</span><span class="s1">Moyenne</span><span class="s0">&lt;/th&gt;</span>
+        <span class="s0">&lt;th&gt;</span><span class="s1">Mention</span><span class="s0">&lt;/th&gt;</span>
+        <span class="s0">&lt;th&gt;</span><span class="s1">Statut</span><span class="s0">&lt;/th&gt;</span>
+        <span class="s0">&lt;th&gt;</span><span class="s1">Détails</span><span class="s0">&lt;/th&gt;</span>
+
+    <span class="s0">&lt;/tr&gt;</span>
+
+    <span class="s0">&lt;/thead&gt;</span>
+
+    <span class="s0">&lt;tbody&gt;</span>
+
+    <span class="s0">&lt;tr </span><span class="s2">th:each</span><span class="s3">=&quot;b : ${bulletins}&quot;</span>
+        <span class="s2">th:class</span><span class="s3">=&quot;${b.admis} ? 'admis' : 'ajourne'&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;td </span><span class="s2">th:text</span><span class="s3">=&quot;${b.etudiant.nom}&quot;</span><span class="s0">&gt;&lt;/td&gt;</span>
+
+        <span class="s0">&lt;td </span><span class="s2">th:text</span><span class="s3">=&quot;${b.etudiant.prenom}&quot;</span><span class="s0">&gt;&lt;/td&gt;</span>
+
+        <span class="s0">&lt;td </span><span class="s2">th:text</span><span class="s3">=&quot;${b.etudiant.groupe}&quot;</span><span class="s0">&gt;&lt;/td&gt;</span>
+
+        <span class="s0">&lt;td </span><span class="s2">th:text</span><span class="s3">=&quot;${b.etudiant.filiere}&quot;</span><span class="s0">&gt;&lt;/td&gt;</span>
+
+        <span class="s0">&lt;td </span><span class="s2">th:text</span><span class="s3">=&quot;${b.moyenneGenerale}&quot;</span><span class="s0">&gt;&lt;/td&gt;</span>
+
+        <span class="s0">&lt;td </span><span class="s2">th:text</span><span class="s3">=&quot;${b.mention}&quot;</span><span class="s0">&gt;&lt;/td&gt;</span>
+
+        <span class="s0">&lt;td </span><span class="s2">th:text</span><span class="s3">=&quot;${b.admis} ? 'Admis' : 'Ajourné'&quot;</span><span class="s0">&gt;&lt;/td&gt;</span>
+
+        <span class="s0">&lt;td&gt;</span>
+
+            <span class="s0">&lt;a </span><span class="s2">th:href</span><span class="s3">=&quot;@{/bulletins/{id}(id=${b.etudiant.id})}&quot;</span><span class="s0">&gt;</span>
+                <span class="s1">Voir bulletin</span>
+            <span class="s0">&lt;/a&gt;</span>
+
+        <span class="s0">&lt;/td&gt;</span>
+
+    <span class="s0">&lt;/tr&gt;</span>
+
+    <span class="s0">&lt;/tbody&gt;</span>
+
+<span class="s0">&lt;/table&gt;</span>
+
+<span class="s0">&lt;/body&gt;</span>
+
+<span class="s0">&lt;/html&gt;</span></pre>
+</body>
+</html>
